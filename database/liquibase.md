@@ -1,15 +1,15 @@
-The examples use made-up names and have not been run as written.
+The examples use made-up names and were run with Liquibase 5.0 on PostgreSQL 17.
 
 # Migrate one PostgreSQL schema per tenant
 Run Liquibase once per schema. Without the settings below, objects or the `DATABASECHANGELOG` tables can end up in `public`.
 ```java
 try (Statement statement = connection.createStatement()) {
     statement.execute("CREATE SCHEMA IF NOT EXISTS \"" + tenant + "\""); // Tenant names from configuration only
-    statement.execute("SET search_path TO \"" + tenant + "\"");          // Before Liquibase sees the connection
+    statement.execute("SET search_path TO \"" + tenant + "\"");          // For raw SQL in changesets and preconditions
 }
 Database database = DatabaseFactory.getInstance()
     .findCorrectDatabaseImplementation(new JdbcConnection(connection));
-database.setDefaultSchemaName(tenant);   // Tables, functions, triggers
+database.setDefaultSchemaName(tenant);   // Changes such as createTable
 database.setLiquibaseSchemaName(tenant); // DATABASECHANGELOG and DATABASECHANGELOGLOCK
 ```
 
@@ -22,7 +22,8 @@ Use a [context](https://docs.liquibase.com/concepts/changelogs/attributes/contex
 - A [precondition](https://docs.liquibase.com/concepts/changelogs/preconditions.html) with `onFail="MARK_RAN"` records the
   changeset as executed, so it never runs, even when the condition becomes true later.
 - A changeset without a context runs everywhere.
-- Let the application refuse to start on an unknown environment name: `!prod` also matches a typo such as `prdo`.
+- When you pass no context at all, **every** changeset runs, also the ones that have a context.
+- So let the application refuse to start on a missing or unknown environment name. `!prod` also matches a typo such as `prdo`.
 
 # Change something in an already applied changeset
 Don't. Add a new changeset. Editing an applied one gives a
@@ -30,7 +31,7 @@ Don't. Add a new changeset. Editing an applied one gives a
 databases that already ran it. Editing is only safe when no database you care about has run it.
 
 - The `context` and XML comments are not part of the checksum, so those can still be changed.
-- Rows inserted by a seed changeset can only be removed by a new changeset.
+- Deleting a seed changeset does not delete the rows it inserted. Remove those with a new changeset.
 - Check that a new changelog file is actually `include`d, otherwise it silently never runs.
 
 # Add a NOT NULL constraint to a table with data
@@ -46,8 +47,8 @@ cannot itself be empty for old rows.
 ```
 
 # Rewrite values that must stay unique
-Normalising values (casing, format, version numbers) can turn two different rows into the same one. Stop the migration
-with a clear message before it changes anything:
+Normalising values (casing, format, version numbers) can turn two different rows into the same one. Stop with a clear message
+before this changeset changes anything. Changesets that ran before it stay applied.
 ```xml
 <changeSet id="lowercase-book-codes" author="me">
     <preConditions onFail="HALT" onFailMessage="Book codes collide when lowercased">

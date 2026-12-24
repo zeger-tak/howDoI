@@ -1,4 +1,4 @@
-The examples use made-up names and have not been run as written.
+The SQL was run on PostgreSQL 17 with made-up tables. The Java and Quarkus lines have not been run as written.
 
 # Run the same count in every schema
 [`query_to_xml`](https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-MAPPING) runs a query built per
@@ -62,14 +62,15 @@ SELECT pg_advisory_xact_lock(hashtextextended('tenant_a.loan|42', 0));
 -- Read and write
 COMMIT; -- Releases the lock
 ```
+- `hashtextextended` is not in the manual. Any function that gives the same `bigint` for the same key works.
 - `pg_advisory_xact_lock` outside a transaction is released right after the statement, so it protects nothing and gives no
   error. Make the calling code require a transaction.
 - Locks are shared by the whole database, not per schema. Put the schema in the key when each tenant has its own schema.
 
 # A saved timestamp does not equal the original
-PostgreSQL stores [microseconds](https://www.postgresql.org/docs/current/datatype-datetime.html), while Java can have
-nanoseconds. The value is rounded when stored, possibly upwards, so the stored "latest change" can look newer than the value
-it came from. Truncate when the value is created, before both storing and comparing it:
+PostgreSQL stores [microseconds](https://www.postgresql.org/docs/current/datatype-datetime.html), while a Java `Instant` can
+have nanoseconds. The value is rounded to the nearest microsecond when stored, so the stored one can look slightly older or
+newer than the original. Truncate when the value is created, before both storing and comparing it:
 ```java
 Instant now = Instant.now().truncatedTo(ChronoUnit.MICROS);
 ```
@@ -80,7 +81,8 @@ for example in Quarkus:
 ```properties
 quarkus.datasource.jdbc.new-connection-sql=SET TIME ZONE 'UTC'
 ```
-With several datasources, set it for each of them, and also in the test configuration.
+With several datasources, set it for each of them (`quarkus.datasource."name".jdbc.new-connection-sql`). Do the same in the
+test configuration if that defines its own datasources.
 
 # A generated constraint or index name cannot be found
 Names longer than 63 bytes are [truncated](https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS)
@@ -88,8 +90,8 @@ with only a notice. Naming conventions that join table and column names pass thi
 for the full name (error handling, generated code, a later migration) does not match. Shorten the name yourself.
 
 # Filter on two child rows with EXISTS
-Conditions in `WHERE` on a joined table are all checked against the same joined row. Looking for authors with a novel and with a Dutch book then
-misses an author who has an English novel and Dutch poetry, so the result is empty or too small:
+Conditions in `WHERE` on a joined table are all checked against the same joined row. Looking for authors with a novel and with
+a Dutch book then misses an author who has an English novel and Dutch poetry, so the result is empty or too small:
 ```sql
 SELECT a.id
 FROM author a
@@ -108,11 +110,11 @@ WHERE EXISTS (SELECT 1 FROM book b WHERE b.author_id = a.id AND b.genre = 'novel
 Give the composite index the same columns in the same order as the `ORDER BY`, and make sure the query really sorts like that
 (see [indexes and ORDER BY](https://www.postgresql.org/docs/current/indexes-ordering.html)):
 ```sql
-CREATE INDEX ON person (external_id, family_name, given_name);
--- ... ORDER BY external_id, family_name, given_name
+CREATE INDEX ON member (city, family_name, given_name);
+-- ... ORDER BY city, family_name, given_name
 ```
-While adding indexes, look for redundant ones. A unique constraint on `(org, person)` already has an index that serves lookups
-on `org`, so a separate index on `org` adds nothing. One on `person` still can.
+While adding indexes, look for redundant ones. A unique constraint on `(library, member)` already has an index that serves lookups
+on `library`, so a separate index on `library` is usually not worth it. One on `member` can be.
 
-The speed gain of the composite index was not measured. Check yours with
-[`EXPLAIN (ANALYZE)`](https://www.postgresql.org/docs/current/using-explain.html) on realistic data.
+Check with [`EXPLAIN (ANALYZE)`](https://www.postgresql.org/docs/current/using-explain.html) on realistic data that the index is
+used and helps.
