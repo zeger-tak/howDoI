@@ -3,7 +3,7 @@ Using git bash or on linux:
 ```bash
 git checkout main
 git pull
-git branch --merged main | grep -v "main" | xargs git branch -d   # Delete merged remote branches except main
+git branch --merged main --format='%(refname:short)' | grep -vx main | xargs git branch -d   # Remove local branches that have been merged into main
 ```
 
 # Remove remote branches that have been merged into main
