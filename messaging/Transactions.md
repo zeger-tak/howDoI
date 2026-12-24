@@ -40,3 +40,10 @@ rawMessageLog.store(msg);                       // own transaction
 QuarkusTransaction.requiringNew().run(() -> process(msg));
 log.info("Processed");                          // after the commit, not inside the lambda
 ```
+
+## Why is half of a failed message stored?
+Without a transaction around the whole message, each write commits on its own, so the writes before the failure stay. It can
+also log "processed" before the data is committed.
+
+Put all processing of one message in one transaction, and ack and log only after the commit, as in the example above. A record
+that must survive a rollback is written before that transaction. See also [When do I ack a message?](Acks-and-retries.md#when-do-i-ack-a-message)

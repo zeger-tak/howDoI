@@ -61,3 +61,20 @@ void subscribe() {
 
 ## Should a listener failure fail the readiness check?
 Usually not. When the same application also serves other traffic, one broken stream then takes every instance out of service. Report it with a metric or an alert instead.
+
+## Why do all consumers stall when publishing is slow?
+The publish happens while holding a lock, for example inside a `synchronized` block that also records progress. Every consumer
+that reports progress then waits for the broker.
+
+Decide under the lock, and publish after releasing it:
+
+```java
+List<Request> toSend;
+synchronized (state) {
+    toSend = state.takePending();
+}
+toSend.forEach(this::publishOrMarkPending);
+```
+
+- Keep a failed send pending, and let a scheduler retry it.
+- If a "busy" flag says that someone is still working, clear it in the same locked block as the decision to stop.
