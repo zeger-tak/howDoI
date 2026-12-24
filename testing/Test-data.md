@@ -26,6 +26,10 @@ A test double that is one instance for the whole run (a singleton, or an `@Appli
 a real one) keeps its fields between tests. A flag set by one test then makes a later request fail, for example with a 403.
 Reset every field of the double before each test. Such a shared field is also not safe with concurrent requests.
 
+An `@ApplicationScoped` mock that replaces a `@RequestScoped` bean has a second effect: code that uses the bean without an
+active request context keeps working in the test, so a missing context goes unnoticed. If the mock has to be application-scoped,
+for example because seeding reads it outside a request, reset it before and after each test.
+
 ## The tests fail because my local database has drifted
 Another branch may have applied migrations that this branch does not have (a dropped table, an extra column).
 Leave that database as it is and run against a throwaway one:

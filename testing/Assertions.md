@@ -41,3 +41,31 @@ Setting a fixed hour on a relative date puts the value on either side of the bou
 OffsetDateTime.now().minusDays(7).withHour(23)   // flaky: before or after the boundary, depending on the current time
 OffsetDateTime.now().minusDays(7).plusHours(1)   // always 1 hour inside "the last 7 days"
 ```
+
+## Why does my rollback test not see a rollback?
+The test opened a transaction itself, for example with `@Transactional` on the test method. The code under test joins that
+transaction, so nothing is rolled back yet when the assertions read the data.
+
+Let the code under test own its transaction, and put no `@Transactional` on the test:
+
+```java
+doThrow(new IllegalStateException()).when(importer).importOne(second);
+
+assertThatThrownBy(() -> seeder.seed()).isInstanceOf(IllegalStateException.class);
+assertThat(repository.findAll()).isEqualTo(before);
+```
+
+Also assert unconditionally. With an `if` around the assertions, a test passes when its setup failed.
+
+_The snippet was not run as written._
+
+## Why does my ArchUnit rule miss subclasses of an annotated class?
+`JavaClass.isAnnotatedWith` in [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) only sees annotations on the
+class itself. Java reflection also honours `@Inherited`, so the rule can disagree with the code that reads the annotation at
+runtime. Ask the reflected class instead:
+
+```java
+boolean marked = javaClass.reflect().isAnnotationPresent(Secured.class);
+```
+
+_The snippet was not run as written._
