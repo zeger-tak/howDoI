@@ -28,13 +28,7 @@ A message that is retried with a delay is delivered after later messages, unless
 - Keep a marker for deleted records, so a late create does not restore them.
 - Do not compare two different clocks. If the sender's timestamp is sometimes empty and you fall back to the time the broker received it, an old message that is sent again looks newer than it is.
 - When you process a stored message again, "last one wins" is wrong for equal or missing timestamps. Break the tie with something stored at arrival, such as the stream sequence.
-
-## Why is a timestamp different after storing and reading it back?
-PostgreSQL stores [microseconds](https://www.postgresql.org/docs/current/datatype-datetime.html). A Java `Instant` can hold nanoseconds, so a value in memory can seem newer than the same value from the database. Truncate where you create it:
-
-```java
-Instant receivedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
-```
+- Truncate your own timestamps to microseconds before you store and compare them, see [A saved timestamp does not equal the original](../database/postgresql.md#a-saved-timestamp-does-not-equal-the-original).
 
 ## A child arrived before its parent and now waits forever. Why?
 The usual design stores the child as "waiting" and lets the parent wake up its waiting children after it commits. This loses the wake-up:

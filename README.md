@@ -80,6 +80,13 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Liquibase](database/liquibase.md)
 - [jOOQ](database/jooq.md)
 
+## Messaging
+- [Acks and retries with JetStream](messaging/Acks-and-retries.md)
+- [JetStream streams](messaging/Jetstream-streams.md)
+- [Idempotency and ordering](messaging/Idempotency-and-ordering.md)
+- [Transactions around messages](messaging/Transactions.md)
+- [Rebuilding data from stored events](messaging/Event-replay.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)

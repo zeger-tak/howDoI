@@ -3,8 +3,10 @@ The snippets use Quarkus and Jakarta. They illustrate the point and were not run
 
 [Quarkus transaction guide](https://quarkus.io/guides/transaction)
 
-## Why do I get "transaction is rollback-only" although I caught the exception?
-A `RuntimeException` that leaves a `@Transactional` method marks the transaction for rollback, also when that method joined your transaction. Catching it afterwards does not undo the mark, and the commit fails.
+## Why is nothing saved although I caught the exception?
+A `RuntimeException` that leaves a `@Transactional` method marks the transaction for rollback, also when that method joined your transaction. Catching it afterwards does not undo the mark.
+
+In Quarkus, an outer `@Transactional` method then rolls back and returns normally, without an exception. If you ack after it, the message is lost. `QuarkusTransaction.requiringNew()` does throw, because its commit fails.
 
 ```java
 @Transactional
@@ -42,7 +44,7 @@ log.info("Processed");                          // after the commit, not inside 
 ```
 
 ## Why is half of a failed message stored?
-Without a transaction around the whole message, each write commits on its own, so the writes before the failure stay. It can
+Without a transaction around the whole message, each write commits on its own, so the writes before the failure stay (see also [Prevent a half-written change](../database/jooq.md#prevent-a-half-written-change)). It can
 also log "processed" before the data is committed.
 
 Put all processing of one message in one transaction, and ack and log only after the commit, as in the example above. A record
