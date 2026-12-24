@@ -17,6 +17,23 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Work reports](keeping-track/Work-reports.md)
 - [Keeping notes](keeping-track/Notes.md)
 
+## Git
+- [Configure identity](git/Configure%20identity.md)
+- [Two identities on one machine](git/Two%20identities%20on%20one%20machine.md)
+- [Configure an SSH key on Windows via Git Bash](git/Configure%20SSH%20key%20on%20windows%20via%20git%20bash.md)
+- [Debugging authentication](git/Debugging%20git%20authentication.md)
+- [A new branch tracks `main`](git/New%20branch%20tracks%20main.md)
+- [Stacked branches](git/Stacked%20branches.md)
+- [Rebasing](git/Rebasing.md)
+- [Worktrees](git/Worktrees.md)
+- [Cleaning up branches](git/Cleanup.md)
+- [Command pitfalls](git/Command%20pitfalls.md)
+- [Debugging commits](git/Debugging%20commits.md)
+- [Line endings](git/Line%20endings.md)
+- [Executable bit on Windows](git/Executable%20bit%20on%20Windows.md)
+- [Long paths on Windows](git/Long%20paths%20on%20Windows.md)
+- [Git Bash path conversion](git/Git%20Bash%20path%20conversion.md)
+
 ## License
 This repository is licensed under the BSD 3-Clause License.
 - Free to use by anyone, no payment needed.

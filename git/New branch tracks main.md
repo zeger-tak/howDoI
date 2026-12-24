@@ -16,8 +16,8 @@ git config --global push.autoSetupRemote true      # The first push creates and 
 
 # How do I check and repair an existing branch?
 ```bash
-git rev-parse --abbrev-ref "@{u}"
-git branch --unset-upstream
+git rev-parse --abbrev-ref "@{u}"    # origin/main is wrong; "no upstream configured" is fine for a new branch
+git branch --unset-upstream          # Only when it is wrong
 ```
 
 See [git config](https://git-scm.com/docs/git-config).

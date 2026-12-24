@@ -13,7 +13,7 @@ Or for a single command: `git -c core.longpaths=true worktree add ../my-feature`
 A short root folder for your repositories and worktrees also helps.
 
 # How do I delete the leftovers?
-`git worktree remove` can fail for the same reason. In PowerShell, prefix the full path with `\\?\`:
+`git worktree remove` can fail for the same reason. Use `git -c core.longpaths=true worktree remove ../my-feature`. If an earlier attempt already failed, Git no longer knows the worktree. Then use PowerShell, and prefix the full path with `\\?\`:
 ```powershell
 Remove-Item -Recurse -Force -LiteralPath '\\?\C:\path\to\leftover'
 git worktree prune

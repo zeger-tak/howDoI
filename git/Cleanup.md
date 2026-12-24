@@ -7,6 +7,8 @@ git branch --merged main | grep -v "main" | xargs git branch -d   # Delete merge
 ```
 
 # Remove remote branches that have been merged into main
+This can close open pull requests that are stacked on one of these branches. Check first, see [Stacked branches](Stacked%20branches.md).
+
 Using git bash or on linux:
 ```bash
 git checkout main
