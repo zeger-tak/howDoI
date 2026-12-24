@@ -87,6 +87,13 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Transactions around messages](messaging/Transactions.md)
 - [Rebuilding data from stored events](messaging/Event-replay.md)
 
+## Testing
+- [Assertions](testing/Assertions.md)
+- [Test data and isolation](testing/Test-data.md)
+- [Mutation checks](testing/Mutation-checks.md)
+- [Parallel test runs](testing/Parallel-runs.md)
+- [HTTP tests](testing/Http-tests.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)

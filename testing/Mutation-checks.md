@@ -3,15 +3,16 @@ Break the code on purpose and see that a test fails. If everything stays green, 
 [PIT](https://pitest.org/) automates this for the JVM; the notes below are about doing it by hand or with a script.
 
 ## Did the mutation really run?
-Three things give a wrong verdict:
+Four things give a wrong verdict:
 
 | What happens | Looks like | Guard |
 |---|---|---|
 | The search-and-replace matches nothing (regex or line number is off) | the mutation survived | compare the file with the backup before running |
-| The original is restored with `mv`, which brings back the old timestamp, so the build does not recompile | later runs use the mutated class | restore with `cp`, or `touch` the file |
+| The original is restored with `mv`, and [is not recompiled](../maven/Stale-build-output.md#why-is-a-restored-file-not-recompiled) | later runs use the mutated class | restore with `cp` in Git Bash, or `touch` the file |
 | The mutated code does not compile, or a format check rejects it | a test noticed it | require a test failure in the log, not just a failed build |
+| The test was already failing | a test noticed it | run the test once before the mutation |
 
-A Git Bash / Linux script with all three guards. Exit code 0: noticed, 1: not noticed, 2: the check did not work.
+A Git Bash / Linux script with all four guards. Exit code 0: noticed, 1: not noticed, 2: the check did not work.
 ```bash
 #!/usr/bin/env bash
 # usage: mutate.sh <file> <sed expression> <test command...>
@@ -20,7 +21,8 @@ backup=$(mktemp); log=$(mktemp)
 cp "$file" "$backup" || exit 2
 trap 'cp "$backup" "$file"' EXIT   # cp and not mv
 
-sed -i -e "$expr" "$file" || exit 2
+"$@" > "$log" 2>&1 || { echo "the test already fails, see $log"; exit 2; }
+sed -b -i -e "$expr" "$file" || exit 2   # -b keeps CRLF line endings; without it every CRLF file looks changed
 cmp -s "$backup" "$file" && { echo "nothing changed"; exit 2; }
 
 "$@" > "$log" 2>&1 && { echo "NOT noticed"; exit 1; }

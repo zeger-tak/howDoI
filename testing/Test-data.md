@@ -40,4 +40,4 @@ Point the tests to `jdbc:postgresql://localhost:55433/postgres` (user `postgres`
 with `docker stop test-db`. Use the same major version as the real database, for example `postgres:17`.
 See the [postgres image](https://hub.docker.com/_/postgres).
 
-With Quarkus, also set `-Dquarkus.datasource.devservices.enabled=false`.
+With Quarkus, pass it as `-Dquarkus.datasource.jdbc.url=...`. Dev Services then [start no database of their own](https://quarkus.io/guides/databases-dev-services).
