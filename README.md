@@ -2,6 +2,13 @@
 This repository is set up to be a personal knowledge base for stuff I only want to figure out once.
 In some cases, the documentation was added because I did have to figure it out more than once.
 
+## Process
+- [Planning a change](process/Planning-a-change.md)
+- [Slicing pull requests](process/Slicing-pull-requests.md)
+- [Reviewing](process/Reviewing.md)
+- [Living documentation](process/Living-documentation.md)
+- [Decision records](process/Decision-records.md)
+
 ## License
 This repository is licensed under the BSD 3-Clause License.
 - Free to use by anyone, no payment needed.
