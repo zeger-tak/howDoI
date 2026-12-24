@@ -53,6 +53,14 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Handy plugins](maven/Handy-plugins.md)
 - [Setting up a parent project](maven/Setup-if-maven-is-already-configured.md)
 
+## Deployment
+- [Jenkins](deployment/Jenkins.md)
+- [Images](deployment/Images.md)
+- [Kubernetes](deployment/Kubernetes.md)
+- [Argo CD](deployment/ArgoCD.md)
+- [Releases](deployment/Releases.md)
+- [Upgrading Keycloak](deployment/Keycloak.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)
