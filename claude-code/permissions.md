@@ -33,3 +33,17 @@ Rules match the text of the command, per tool. Two gaps to close:
 Say in the chat which action you allow, with its target: "force-push my feature branch `fix/rounding`" counts, "clean up the repository" does not. A retry without that stays blocked. You can also approve it in `/permissions` under "Recently blocked". A `deny` rule is not lifted this way.
 
 See [permission modes](https://code.claude.com/docs/en/permission-modes).
+
+## Can I approve every change Claude makes to its memory?
+Yes, with an `ask` rule on the [memory](https://code.claude.com/docs/en/memory) folders:
+
+```json
+{
+  "permissions": {
+    "ask": ["Edit(~/.claude/projects/**/memory/**)"]
+  }
+}
+```
+
+I used this rule, together with a `PreToolUse` hook that also matched shell commands. It worked, but it interrupted too much.
+After about two months I removed both, and now check the memory by hand now and then.
