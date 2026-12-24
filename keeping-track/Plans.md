@@ -36,3 +36,14 @@ Two things, because either one alone misses changes:
 - Now and then, check the open plans against the branches and pull requests. Work done by someone else, or in another session, does not tick itself.
 
 If the assistant maintains the plans, put these rules in its instructions, so that you do not have to ask every time.
+
+## How does a new session find out that there is already a plan?
+It does not by itself: you ask about a ticket, and the assistant does not know a plan exists for it. A hook that runs on every prompt can tell it. In Claude Code that is a [`UserPromptSubmit` hook](https://code.claude.com/docs/en/hooks#userpromptsubmit).
+
+- Match ticket numbers or plan file names in the prompt against the generated index.
+- Add the status, progress and next step of each match.
+- For a match on a ticket number, show open plans only.
+- Skip messages from other agents.
+- Stay silent when the script fails.
+
+The limit: a plan with stale text still comes up, so this does not replace keeping the plans up to date.
