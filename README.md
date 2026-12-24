@@ -34,6 +34,14 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Long paths on Windows](git/Long%20paths%20on%20Windows.md)
 - [Git Bash path conversion](git/Git%20Bash%20path%20conversion.md)
 
+## Local development
+- [JDK on Windows](local-development/JDK-on-Windows.md)
+- [Docker Desktop](local-development/Docker-Desktop.md)
+- [Docker Compose](local-development/Compose.md)
+- [A folder cannot be deleted on Windows](local-development/Locked-folders.md)
+- [Git Bash traps](claude-code/local-development-windows/Git-Bash.md)
+- [PowerShell 5.1 traps](claude-code/local-development-windows/PowerShell-5.1.md)
+
 ## License
 This repository is licensed under the BSD 3-Clause License.
 - Free to use by anyone, no payment needed.

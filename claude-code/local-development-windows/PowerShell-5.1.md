@@ -27,6 +27,7 @@ See [about_Character_Encoding](https://learn.microsoft.com/en-us/powershell/modu
 `'{"a":"b"}'` arrives as `{a:b}`. Pipe the text through stdin, or put it in a file.
 
 ```powershell
+$OutputEncoding = New-Object Text.UTF8Encoding $false   # the default is ASCII: é arrives as ?
 $json | some-program --input -
 ```
 Escaping also works, but only for a value without spaces:

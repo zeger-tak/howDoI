@@ -6,12 +6,13 @@ Traps that mostly hit Claude Code sessions, because they write many one-off shel
 `Python was not found; run without arguments to install from the Microsoft Store` means `python` resolves to a Windows alias, not to Python. Inside a pipe or before `|| echo` this is easy to miss.
 
 ```bash
-which python   # .../AppData/Local/Microsoft/WindowsApps/python is the alias
+which python       # .../AppData/Local/Microsoft/WindowsApps/python is an alias
+python --version   # prints the message above when no Python is behind it
 ```
-Turn it off in Settings > Apps > Advanced app settings > App execution aliases, or put a real Python earlier on `PATH`. See [Python on Windows](https://docs.python.org/3/using/windows.html).
+Install Python, or put an installed one earlier on `PATH`. The aliases are in Settings > Apps > Advanced app settings > App execution aliases; keep them on when you use the Python install manager. See [Python on Windows](https://docs.python.org/3/using/windows.html).
 
 ## A file written to `/tmp` is not found by another program
-`/tmp` and `/c/...` are Git Bash paths. They are translated in arguments and environment variables, but not inside a script, a heredoc, `node -e` code or PowerShell. There `/tmp/x.json` can become `C:\tmp\x.json`.
+`/tmp` and `/c/...` are Git Bash paths. They are translated in arguments and environment variables, but not inside a script, a heredoc or PowerShell, and only sometimes in `node -e` code. Untranslated, `/tmp/x.json` becomes `C:\tmp\x.json`.
 
 ```bash
 out="$(cygpath -m /tmp/x.json)"   # C:/Users/<you>/AppData/Local/Temp/x.json
@@ -24,7 +25,7 @@ Git Bash rewrites arguments that look like Unix paths. This breaks container pat
 ```bash
 MSYS_NO_PATHCONV=1 docker run --rm -v C:/work:/data alpine ls /data
 ```
-Set it per command: other programs may rely on the conversion. With `gh api`, leaving out the leading slash is enough. See [MSYS2 path conversion](https://www.msys2.org/docs/filesystem-paths/).
+Set it per command: other programs may rely on the conversion. For `git show` and `gh api`, see [Git Bash path conversion](../../git/Git%20Bash%20path%20conversion.md).
 
 ## Backslashes disappear from a path
 Unquoted, `cd C:\work\project` becomes `C:workproject`. Use forward slashes or single quotes.

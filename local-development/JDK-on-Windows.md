@@ -24,4 +24,4 @@ The JDK's `bin` folder is not on `PATH`.
 "$JAVA_HOME/bin/keytool" -help
 ```
 
-See [installing Maven and `JAVA_HOME`](https://maven.apache.org/configure.html).
+See [installing Maven](https://maven.apache.org/install.html).
