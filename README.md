@@ -9,6 +9,14 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Living documentation](process/Living-documentation.md)
 - [Decision records](process/Decision-records.md)
 
+## Keeping track
+- [Keeping a to-do list](keeping-track/To-do-list.md)
+- [Keeping track of plans](keeping-track/Plans.md)
+- [Parking work](keeping-track/Parking-work.md)
+- [Finding forgotten work](keeping-track/Leftover-work.md)
+- [Work reports](keeping-track/Work-reports.md)
+- [Keeping notes](keeping-track/Notes.md)
+
 ## License
 This repository is licensed under the BSD 3-Clause License.
 - Free to use by anyone, no payment needed.
