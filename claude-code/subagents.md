@@ -29,3 +29,6 @@ Report pass or fail per command, the first error with file and line, and the pat
 - A subagent only gets the brief. Name the folder, the exact task and what to report.
 - An agent of your own named `Explore` replaces the built-in one.
 - Check what an agent that changes code did, before you build on it.
+
+## What does starting a subagent cost?
+Each one has its own set-up: system prompt and tool definitions. In one run of mine this was about 54k tokens per turn, mostly read from the cache. Your number depends on the tools and connectors that are loaded. It is one more reason to delegate large or noisy work, and not small lookups.

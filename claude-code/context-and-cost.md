@@ -36,3 +36,7 @@ Every time costs output tokens, and then stays in the context. Put the command i
 ```
 
 How much this saves was not measured.
+
+## Fork or a fresh session?
+- A [fork](https://code.claude.com/docs/en/sub-agents) inherits the whole conversation. Use it when the task leans on that and the conversation is still short.
+- A fresh session or subagent knows nothing of it. Cheaper for a long conversation, but the brief or plan must stand on its own: write the decisions out, do not refer to them by a number that the reader cannot look up.

@@ -28,3 +28,8 @@ Rules match the text of the command, per tool. Two gaps to close:
 - `deny` wins over `ask`, and `ask` wins over `allow`. A more specific rule does not change that order.
 - Compound commands (`a && b`) are checked per part.
 - This is not a security boundary: the same program can be started with other words, for example from a script. Use it to prevent mistakes.
+
+## Auto mode blocks a step that I want
+Say in the chat which action you allow, with its target: "force-push my feature branch `fix/rounding`" counts, "clean up the repository" does not. A retry without that stays blocked. You can also approve it in `/permissions` under "Recently blocked". A `deny` rule is not lifted this way.
+
+See [permission modes](https://code.claude.com/docs/en/permission-modes).

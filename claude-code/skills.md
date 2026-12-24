@@ -28,3 +28,6 @@ disable-model-invocation: true
 The description then stays out of the context, and the skill only runs when you type `/cleanup-comments`.
 
 The other side: Claude cannot start it either, so another skill or a review cannot use it. Do not expect a large saving: in my case, hiding a set of report skills would have saved about 2k of 80k tokens.
+
+## A skill needs a token
+Do not let the token appear in a command line or in the chat: both end up in the transcript. Keep it in the credential store of your OS, set it with a script that asks for it with hidden input, and pass it to programs on stdin.

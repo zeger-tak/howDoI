@@ -26,3 +26,28 @@ So clean up the examples too, not only the instruction. An agent can do that:
 2. Let it check every comment against the code and report: repeats the code, out of date, wrong, or explains a decision.
 3. Approve the list before it changes anything.
 4. Let it change comment text only, then build and test.
+
+## Claude does not follow my Copilot instructions
+Claude Code does not read `.github/copilot-instructions.md` or `.github/instructions/` by itself. Import them in `CLAUDE.md`:
+
+```markdown
+@.github/copilot-instructions.md
+```
+
+Use forward slashes, and do not put the line in backticks or a code block. `AGENTS.md` is only read by itself when there is no `CLAUDE.md`, so import that one too if you have both. See [memory](https://code.claude.com/docs/en/memory).
+
+## My instructions keep growing
+Every rule costs context on every task. Add one only for something that keeps coming back, for example a recurring review finding. A rule that only matters for some files can load on demand, as `.claude/rules/java-comments.md`:
+
+```markdown
+---
+paths:
+  - "src/**/*.java"
+---
+Do not write comments that repeat the code.
+```
+
+It loads when Claude reads or edits a matching file, see [path-specific rules](https://code.claude.com/docs/en/memory#path-specific-rules). I have not tried this myself.
+
+## Claude treats an old decision as how things are now
+Dated decision records are easily read as a description of the current system. Keep the reason for a choice in a comment next to the code, keep living documentation about how it works now, and retire records that no longer hold. This is an observation, not something I measured.
