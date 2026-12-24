@@ -11,3 +11,7 @@
 [Upgrading guide](https://www.keycloak.org/docs/latest/upgrading/index.html), read it for every version you skip. That `import` only validates is not in the documentation, but in the [default configuration](https://github.com/keycloak/keycloak/blob/main/quarkus/runtime/src/main/resources/application.properties) of Keycloak.
 
 _The steps were not run again for this page._
+
+# Other errors after an upgrade
+- Truststore or keystore files: [Keycloak truststores and keystore files](../security/Keycloak-truststore.md#why-does-keycloak-fail-on-its-truststore-or-keystore-files-after-an-upgrade-to-26x)
+- Clients reject your tokens: [the `kid` of the signing key changed](../security/Keycloak-keys-and-realm-import.md#why-did-the-kid-of-my-signing-key-change-while-the-key-did-not)

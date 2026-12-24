@@ -1,13 +1,13 @@
 # Certificate revocation checking in Java
 
-## Why do I get `Could not determine revocation status` without a cause?
-The JDK remembers a failed CRL download for 30 seconds (`CHECK_INTERVAL` in [`URICertStore`](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/sun/security/provider/certpath/URICertStore.java)). The attempt that downloads fails with a cause. Calls within the next 30 seconds do not try again and simply find no CRL.
+## Why do I get `Could not determine revocation status` without the real cause?
+The JDK looks for a new CRL at a URL at most once every 30 seconds (`CHECK_INTERVAL` in [`URICertStore`](https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/sun/security/provider/certpath/URICertStore.java)), also when the download failed. The attempt that downloads fails with the network error as cause. Calls within the next 30 seconds do not try again and simply find no CRL, so code that looks for an `IOException` in the cause chain misses them.
 
 So the same certificate can give different errors (or results, if you handle some errors as acceptable) depending on the timing.
 
 - Tests that use a new URL each time do not show this. Validate with the same unreachable URL a few times in a row.
 - If you need to tell unreachable, expired and invalid CRLs apart, download the CRLs yourself and add them to the `CertStore` of your `PKIXParameters`.
-- Downloading via the CRL distribution points requires `-Dcom.sun.security.enableCRLDP=true`.
+- The default checker only downloads from the CRL distribution points with `-Dcom.sun.security.enableCRLDP=true`. Without it you get this same message on every call. A `PKIXRevocationChecker` that you add to the parameters yourself always downloads.
 
 ## How do I check a CRL by hand?
 Read the CRL distribution point of every certificate in the chain, except the root:

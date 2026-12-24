@@ -61,6 +61,13 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Releases](deployment/Releases.md)
 - [Upgrading Keycloak](deployment/Keycloak.md)
 
+## Security
+- [Keycloak truststores and keystore files](security/Keycloak-truststore.md)
+- [Keycloak signing keys and realm import](security/Keycloak-keys-and-realm-import.md)
+- [Keycloak client authentication](security/Keycloak-client-authentication.md)
+- [Certificate revocation checking in Java](security/Certificate-revocation-in-Java.md)
+- [Secrets and field permissions](security/Secrets-and-field-permissions.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)
