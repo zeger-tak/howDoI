@@ -50,3 +50,18 @@ mvn test "-Dgroups=slow,e2e" "-DexcludedGroups="
 If a test uses `@EnabledIfSystemProperty`, set that property in the profile and pass it on with `<systemPropertyVariables>`.
 
 See [Filtering by tags](https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html).
+
+## Why do excluded tests still run from my IDE?
+`<excludedGroups>` is Surefire configuration. An IDE that runs tests itself, instead of delegating to Maven, does not apply it.
+Gate such tests with a [JUnit condition](https://docs.junit.org/current/user-guide/#writing-tests-conditional-execution) as well:
+
+```java
+@Tag("manual")
+@EnabledIfSystemProperty(named = "manual", matches = "true")
+class SmokeTest {}
+```
+
+The profile that includes the group must then also set that system property, as described above. Otherwise the test is skipped
+there too.
+
+_The example was not run as written._
