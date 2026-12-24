@@ -86,3 +86,33 @@ With several datasources, set it for each of them, and also in the test configur
 Names longer than 63 bytes are [truncated](https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-IDENTIFIERS)
 with only a notice. Naming conventions that join table and column names pass this limit easily, after which code that looks
 for the full name (error handling, generated code, a later migration) does not match. Shorten the name yourself.
+
+# Filter on two child rows with EXISTS
+Conditions in `WHERE` on a joined table are all checked against the same joined row. Looking for authors with a novel and with a Dutch book then
+misses an author who has an English novel and Dutch poetry, so the result is empty or too small:
+```sql
+SELECT a.id
+FROM author a
+LEFT JOIN book b ON b.author_id = a.id
+WHERE b.genre = 'novel' AND b.language = 'nl'; -- One book must match both
+```
+Use one `EXISTS` subquery per filter:
+```sql
+SELECT a.id
+FROM author a
+WHERE EXISTS (SELECT 1 FROM book b WHERE b.author_id = a.id AND b.genre = 'novel')
+  AND EXISTS (SELECT 1 FROM book b WHERE b.author_id = a.id AND b.language = 'nl');
+```
+
+# Index a list that is sorted on several columns
+Give the composite index the same columns in the same order as the `ORDER BY`, and make sure the query really sorts like that
+(see [indexes and ORDER BY](https://www.postgresql.org/docs/current/indexes-ordering.html)):
+```sql
+CREATE INDEX ON person (external_id, family_name, given_name);
+-- ... ORDER BY external_id, family_name, given_name
+```
+While adding indexes, look for redundant ones. A unique constraint on `(org, person)` already has an index that serves lookups
+on `org`, so a separate index on `org` adds nothing. One on `person` still can.
+
+The speed gain of the composite index was not measured. Check yours with
+[`EXPLAIN (ANALYZE)`](https://www.postgresql.org/docs/current/using-explain.html) on realistic data.
