@@ -68,6 +68,13 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Certificate revocation checking in Java](security/Certificate-revocation-in-Java.md)
 - [Secrets and field permissions](security/Secrets-and-field-permissions.md)
 
+## Observability
+- [Finding the cause of a problem](observability/Finding-the-cause.md)
+- [Searching logs with LogQL](observability/Searching-logs-with-LogQL.md)
+- [Keeping errors diagnosable](observability/Keeping-errors-diagnosable.md)
+- [Logging sensitive data](observability/Logging-sensitive-data.md)
+- [Testing on log output](observability/Testing-on-log-output.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)

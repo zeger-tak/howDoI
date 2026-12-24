@@ -2,7 +2,7 @@
 How personal data and secrets end up in logs without anybody logging them on purpose.
 
 ## Why does a failed parse put user data in my log?
-Many exception messages quote the input that caused them. `UUID.fromString` puts the bad value in its message, and Jackson can add a snippet of the source document.
+Many exception messages quote the input that caused them. `UUID.fromString` and Jackson both put the bad value in their message.
 
 On code that handles input from outside, don't log `e.getMessage()` and don't pass the exception to the logger. Log the exception type and where it went wrong.
 
@@ -35,17 +35,21 @@ record ClientConfig(String clientId, String clientSecret) {
 ```
 
 ## Why are query strings in my access log?
-In the Quarkus access log pattern, `%r` is the raw request line, `%U` the path and `%q` the query string. The default pattern, `common`, contains `%r`.
+In the Quarkus access log pattern, `%r` is the first line of the request, `%U` and `%R` are the path, and `%q` is the query string. The default pattern, `common`, contains `%r`, and so do `combined` and `long`.
 
-If paths or query parameters can hold sensitive values, leave those three out. Put a masked version of the request line in the MDC (the per-request logging context) from a JAX-RS request filter and print that instead:
+If paths or query parameters can hold sensitive values, leave all of these out. Put a masked version of the request line in the MDC (the per-request logging context) from a pre-matching JAX-RS request filter (`@ServerRequestFilter(preMatching = true)`) and print that instead:
 
 ```java
-MDC.put("masked-request-line", context.getMethod() + " " + mask(context.getUriInfo().getRequestUri().getPath()));
+MDC.put("safe-request-line", context.getMethod() + " " + mask(context.getUriInfo().getRequestUri().getPath()));
 ```
 ```properties
 quarkus.http.access-log.enabled=true
-quarkus.http.access-log.pattern=request %{X,masked-request-line} returned %s in %D ms
+quarkus.http.access-log.pattern=request %{X,safe-request-line} returned %s in %D ms
+# without this, %D prints "-"
+quarkus.http.record-request-start-time=true
 ```
-A request that is rejected before it reaches JAX-RS, such as one with an invalid token under proactive authentication, never passes the filter and shows `-` instead.
+A normal filter only runs once an endpoint is found, so a 404 would show `-`. A request that is rejected before it reaches JAX-RS, such as one with an invalid token under proactive authentication, shows `-` in both cases.
 
 [Quarkus: access logs](https://quarkus.io/guides/http-reference#configuring-http-access-logs)
+
+_The access log configuration was not run as written._

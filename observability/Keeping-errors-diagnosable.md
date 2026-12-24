@@ -7,7 +7,7 @@ Because only a message was logged. A catch-all that writes `Something went wrong
 Log.error("Could not process the order", e);   // message and stack trace
 Log.error("Could not process the order");      // message only
 ```
-The exception: when its message can quote sensitive input, see [Logging sensitive data](Logging-sensitive-data.md).
+Do leave the stack trace out when the message of the exception can quote sensitive input, see [Logging sensitive data](Logging-sensitive-data.md).
 
 ## What do I lose when I shorten the logging of client errors?
 A full `ERROR` stack trace for every bad request reads like a crash and hides real failures. Replacing it with a one-line `WARN` is fine, but the trace also held information the message does not. Keep this in the line:
