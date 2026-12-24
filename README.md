@@ -94,6 +94,15 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Parallel test runs](testing/Parallel-runs.md)
 - [HTTP tests](testing/Http-tests.md)
 
+## Java and Quarkus
+- [Java dates and time](java-quarkus/Java-dates-and-time.md)
+- [Java: JSON and validation](java-quarkus/Java-JSON-and-validation.md)
+- [Java testing](java-quarkus/Java-testing.md)
+- [Quarkus configuration](java-quarkus/Quarkus-configuration.md)
+- [Quarkus CDI and build](java-quarkus/Quarkus-CDI-and-build.md)
+- [Quarkus JSON and REST](java-quarkus/Quarkus-JSON-and-REST.md)
+- [Quarkus testing](java-quarkus/Quarkus-testing.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)

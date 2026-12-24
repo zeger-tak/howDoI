@@ -2,11 +2,16 @@
 
 ## Can `@QuarkusTest` classes run in parallel?
 
-No. With JUnit parallel execution switched on (`junit.jupiter.execution.parallel.enabled=true`), plain JUnit classes overlap but `@QuarkusTest` classes do not, so a suite of mostly Quarkus tests gets hardly any faster. Maintainers say it is [not supported](https://github.com/quarkusio/quarkus/discussions/29218).
+No, it is [not supported](https://github.com/quarkusio/quarkus/discussions/29218). With JUnit set to run [classes concurrently](../testing/Parallel-runs.md), plain JUnit classes do overlap. What happens to the `@QuarkusTest` classes differs, both seen with Quarkus 3.40:
+
+- In a large suite they still ran one after the other, so a suite of mostly Quarkus tests got hardly any faster.
+- In a small project they started at the same moment and failed with `Failed to start quarkus`.
 
 ## Why does my test suite start Quarkus so often?
 
 Switching to another test profile (`@TestProfile(SomeProfile.class)`) restarts Quarkus. Reuse profiles instead of writing one per test class. See [testing different profiles](https://quarkus.io/guides/getting-started-testing#testing_different_profiles).
+
+A test resource that is limited to one class, or different resources per group of tests, [also restarts it](https://quarkus.io/guides/getting-started-testing#usage-of-withtestresource).
 
 ## How do I get coverage of `@QuarkusTest` tests with JaCoCo?
 

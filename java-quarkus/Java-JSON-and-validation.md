@@ -1,11 +1,18 @@
 # Java: JSON and validation
 
-## Why do input values end up in my logs?
+## How do I log a Jackson error without the input?
 
-Parse exceptions quote what they could not parse. Jackson messages contain the bad value, and `UUID.fromString` does the same. Logging `getMessage()` or the whole exception then writes user data to the log.
+Jackson puts the bad value in the exception message, see [Logging sensitive data](../observability/Logging-sensitive-data.md#why-does-a-failed-parse-put-user-data-in-my-log). `getOriginalMessage()` contains it too. Log the type and the path instead:
 
-- Log the exception type and the property path instead of the message.
-- Jackson can also quote a snippet of the source document. That is off by default since 2.16; keep [`INCLUDE_SOURCE_IN_LOCATION`](https://github.com/FasterXML/jackson-core/blob/2.x/src/main/java/com/fasterxml/jackson/core/StreamReadFeature.java) disabled.
+```java
+} catch (JsonMappingException e) {
+    Log.warnf("Invalid JSON: %s at %s", e.getClass().getSimpleName(), e.getPathReference());
+}
+```
+
+- The path has names only, but the name of an unknown property or a `Map` key also comes from the input.
+- Malformed JSON gives a `JsonParseException`, which has no path. Log the line and column of `getLocation()`.
+- `INCLUDE_SOURCE_IN_LOCATION` adds a piece of the source document as well. It is [off by default since 2.16](https://github.com/FasterXML/jackson-core/blob/2.x/src/main/java/com/fasterxml/jackson/core/JsonParser.java). Keep it off, but that does not remove the bad value from the message.
 
 ## Why does `@Nonnull` not validate anything?
 

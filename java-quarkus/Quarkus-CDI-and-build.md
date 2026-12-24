@@ -4,7 +4,9 @@
 
 Build the jar with the `test-jar` goal of `maven-jar-plugin` and depend on it with `<type>test-jar</type>`, `<classifier>tests</classifier>` and `<scope>test</scope>`. Test-scoped dependencies of that module are not passed on, so the consumer has to declare them itself.
 
-Quarkus only discovers beans in, and applies its bytecode transformations (such as `io.quarkus.logging.Log`) to, indexed dependencies. Index the test classes with a second Jandex execution:
+Quarkus only looks for beans in dependencies that it indexes. The same goes for its bytecode transformations, which `io.quarkus.logging.Log` needs. A dependency is indexed when it contains a Jandex index or a `beans.xml`.
+
+The simplest way is an empty `src/test/resources/META-INF/beans.xml`. Or create the index during the build, with a second Jandex execution:
 
 ```xml
 <plugin>
@@ -24,7 +26,7 @@ Quarkus only discovers beans in, and applies its bytecode transformations (such 
 </plugin>
 ```
 
-Prefer this over `quarkus.index-dependency.*` for a filtered test-jar. In a multi-module build that setting can index the module's whole `target/test-classes`: beans are then generated for test classes that are not in the jar, which ends in a `ClassNotFoundException` and failing `@QuarkusTest` classes.
+Prefer either one over `quarkus.index-dependency.*` for a filtered test-jar. In a multi-module build that setting can index the module's whole `target/test-classes`: beans are then generated for test classes that are not in the jar, which ends in a `ClassNotFoundException` and failing `@QuarkusTest` classes.
 
 Docs: [bean discovery](https://quarkus.io/guides/cdi-reference#bean_discovery)
 

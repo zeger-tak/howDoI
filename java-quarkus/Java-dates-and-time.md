@@ -1,5 +1,4 @@
 # Java dates and time
-The snippets were not run as written.
 
 ## Why is "today" yesterday just after midnight?
 When the JVM and the database sessions run in UTC, a calendar date is the date in UTC. In a zone ahead of UTC, such as
@@ -23,4 +22,4 @@ noClasses()
     .orShould().callMethod(OffsetDateTime.class, "toLocalDate");
 ```
 
-The first line only matches `now()` without arguments, so `LocalDate.now(clock)` stays allowed.
+The first condition only matches `now()` without arguments, so `LocalDate.now(clock)` stays allowed. Add the other calls you want to ban, such as `LocalDateTime.now()` and `ZoneId.systemDefault()`. A method reference (`LocalDate::now`) is not caught.

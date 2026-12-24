@@ -2,7 +2,7 @@
 
 ## How do I run one test in several variants?
 
-Use `@TestTemplate` with a `TestTemplateInvocationContextProvider`. All variants run in the same JVM, so expensive setup such as containers can be shared.
+Use `@TestTemplate` with a [`TestTemplateInvocationContextProvider`](https://docs.junit.org/current/writing-tests/test-templates.html), which returns one context per variant. All variants run in the same JVM, so expensive setup such as containers can be shared.
 
 ```java
 @TestTemplate
