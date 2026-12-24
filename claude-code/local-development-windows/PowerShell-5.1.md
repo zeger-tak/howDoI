@@ -65,3 +65,6 @@ Bypass the execution policy for that one run. A group policy can still block it.
 powershell -NoProfile -ExecutionPolicy Bypass -File .\script.ps1
 ```
 See [about_Execution_Policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies).
+
+## An argument with a dot arrives as two arguments
+`-Dapp.url=x` arrives as `-Dapp` and `.url=x`. Quote the whole argument. See [Maven command line arguments](../../maven/Command-line-arguments.md).

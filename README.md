@@ -42,6 +42,17 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Git Bash traps](claude-code/local-development-windows/Git-Bash.md)
 - [PowerShell 5.1 traps](claude-code/local-development-windows/PowerShell-5.1.md)
 
+## Maven
+- [Multi-module builds](maven/Multi-module-builds.md)
+- [Dependencies](maven/Dependencies.md)
+- [Selecting tests by tag](maven/Test-selection.md)
+- [Stale build output](maven/Stale-build-output.md)
+- [Code generation](maven/Code-generation.md)
+- [Containers started during the build](maven/Containers-during-the-build.md)
+- [Command line arguments](maven/Command-line-arguments.md)
+- [Handy plugins](maven/Handy-plugins.md)
+- [Setting up a parent project](maven/Setup-if-maven-is-already-configured.md)
+
 ## Claude Code
 - [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
 - [Context and cost](claude-code/context-and-cost.md)

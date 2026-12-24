@@ -16,6 +16,8 @@ Set the template folder once in the parent's `<pluginManagement>`, so every exec
 </plugin>
 ```
 
+`maven.multiModuleProjectDirectory` is the nearest folder upwards with a `.mvn` folder in it. Without one it is the folder you start Maven in, and a build started inside a module fails with "Template directory ... does not exist". So create a `.mvn` folder in the root. Git does not track an empty folder; put a file in it, such as `maven.config`.
+
 For templates on the classpath use `templateResourcePath`, which overrides `templateDirectory`.
 
 Put only the templates you changed in the folder. Custom templates are useful to remove deprecation warnings, or to move `@Valid` onto the type argument (`List<@Valid Item>`) when Hibernate Validator warns with `HV000271`.
@@ -33,6 +35,4 @@ When the override is deliberate, repeat the setting in that module:
 </configuration>
 ```
 
-See [plugin configuration inheritance](https://maven.apache.org/pom.html#advanced-configuration-inheritance).
-
-_The examples on this page were not run as written._
+See [plugin configuration inheritance](https://maven.apache.org/pom.html#Advanced_configuration_inheritance.3A_combine.children_and_combine.self).

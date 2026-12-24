@@ -15,7 +15,7 @@ The same helps after two builds ran in the same folder at once, which can give `
 
 The incremental build looks at timestamps. If you move a backup copy back over a changed source file (`mv File.java.bak File.java`), the source is older than the compiled class, so the changed class stays.
 
-Copy the content instead, or update the timestamp:
+Update the timestamp after restoring. (`cp` in Git Bash does that by itself; `mv` and PowerShell's `Copy-Item` keep the old one.)
 
 ```shell
 touch src/main/java/demo/Price.java
@@ -27,4 +27,4 @@ touch src/main/java/demo/Price.java
 
 This matters when you break code on purpose to see a test fail, and then put it back.
 
-_The examples on this page were not run as written._
+_The first section was not re-tried for this page._

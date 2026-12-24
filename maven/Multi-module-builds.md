@@ -17,7 +17,7 @@ With `-pl` alone, Maven takes the other modules of your project from `~/.m2`. If
 `-Dtest` applies to every module in the reactor, so an upstream module without a matching test fails with "No tests matching pattern". Allow that:
 
 ```shell
-mvn -pl service -am test -Dtest=PriceTest -Dsurefire.failIfNoSpecifiedTests=false
+mvn -pl service -am test "-Dtest=PriceTest" "-Dsurefire.failIfNoSpecifiedTests=false"
 ```
 
 A typo in the test name now passes too, so check that the number of tests run is not 0.
@@ -30,7 +30,7 @@ All checkouts, git worktrees included, share one `~/.m2/repository`. A `mvn inst
 - Or give the checkout its own repository (it downloads everything again):
 
 ```shell
-mvn verify -Dmaven.repo.local=../m2-feature
+mvn verify "-Dmaven.repo.local=../m2-feature"
 ```
 
 - If it already happened, rebuild from the right checkout with `-am`.

@@ -18,6 +18,8 @@ Builds that run at the same time on one Docker host share names and ports. Make 
     <name>postgres:17</name>
     <alias>db${db.suffix}</alias>
     <run>
+        <!-- use the alias as container name; the default is <image name>-<number> -->
+        <containerNamePattern>%a</containerNamePattern>
         <ports>
             <port>${db.port}:5432</port>
         </ports>
@@ -26,8 +28,10 @@ Builds that run at the same time on one Docker host share names and ports. Make 
 ```
 
 ```shell
-mvn verify -Ddb.suffix=-42 -Ddb.port=15432
+mvn verify "-Ddb.suffix=-42" "-Ddb.port=15432"
 ```
+
+See [container names](https://dmp.fabric8.io/#container-name).
 
 On Windows, a parallel build (`-T`) with this plugin failed with "All pipe instances are busy". Building without `-T` avoided it.
 
@@ -36,8 +40,12 @@ On Windows, a parallel build (`-T`) with this plugin failed with "All pipe insta
 The `stop` goal is bound to a later phase. A build that fails, or a command that ends before that phase, never reaches it. Find the leftover and remove only the containers that your own build started:
 
 ```shell
-docker ps --filter "name=db"
-docker rm -f <container>
+docker ps --filter "name=^db-42$"
+docker rm -f db-42
 ```
 
-_The examples on this page were not run as written._
+The filter matches on a part of the name, so anchor it with `^` and `$`. Without a `containerNamePattern` the plugin uses the image name and a number: `"name=^postgres-[0-9]+$"`. That also finds the containers of other builds.
+
+According to its documentation, the plugin can also stop the containers when Maven ends, failed or not: `-Ddocker.executeStopOnVMShutdown=true` (not tried).
+
+_The plugin configuration was not run as written._

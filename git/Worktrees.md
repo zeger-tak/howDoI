@@ -3,7 +3,7 @@ A new worktree only contains tracked files. Ignored files, such as `.env` files,
 
 Also think about what worktrees share:
 - Docker Compose takes its project name from the folder, but fixed container names and ports still collide.
-- Caches outside the repository, such as `~/.m2`, are shared. Installing in one worktree changes what the others use.
+- Caches outside the repository, such as `~/.m2`, are shared. See [Why does my build use code from another checkout?](../maven/Multi-module-builds.md#why-does-my-build-use-code-from-another-checkout)
 
 # Why can I not check out a branch?
 ```
