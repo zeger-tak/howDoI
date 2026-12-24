@@ -5,8 +5,8 @@ Claude Code sends the whole conversation again on every call. What you use there
 ## Where does my usage go?
 In long sessions, usually to re-reading the context. The [prompt cache](https://code.claude.com/docs/en/prompt-caching) makes that cheaper, until the cache has to be written again:
 
-- You come back after the cache has expired. On a subscription it lasts 1 hour for the main conversation, with an API key 5 minutes.
-- You switch model. On some models, changing the effort level does this too.
+- You come back after the cache has expired. On a subscription it lasts 1 hour for the main conversation, or 5 minutes once you pay with usage credits. With an API key it is 5 minutes.
+- You switch model. On older models, changing the effort level does this too.
 - You connect or remove an MCP server whose tools are loaded up front, toggle fast mode, or compact.
 
 What helps:
@@ -26,7 +26,7 @@ A limit under `modelSettings` only applies to the model it names, so a new model
 
 The value is a number of tokens (100000 or more) or `"auto"`. A `modelSettings` entry still [takes precedence](https://code.claude.com/docs/en/settings-reference#modelsettings), so remove the ones you no longer want.
 
-Not yet checked: that compaction in a long session now happens at this limit.
+`/autocompact` without a value shows the limit that is in use. `/autocompact 250k` saves it for the current model only, which brings the problem back at the next model.
 
 ## Claude writes the same long command again and again
 Every time costs output tokens, and then stays in the context. Put the command in a script that takes the few things that change as arguments, and prints only a summary: exit code, totals, the first failures and the path of the full log. Then name the script in `CLAUDE.md`, so that it gets used.

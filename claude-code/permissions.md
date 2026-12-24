@@ -45,5 +45,4 @@ Yes, with an `ask` rule on the [memory](https://code.claude.com/docs/en/memory) 
 }
 ```
 
-I used this rule, together with a `PreToolUse` hook that also matched shell commands. It worked, but it interrupted too much.
-After about two months I removed both, and now check the memory by hand now and then.
+Together with a `PreToolUse` hook that also matches shell commands, this worked, but it interrupted too much. Checking the memory by hand now and then turned out to be enough.

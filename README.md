@@ -42,6 +42,19 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Git Bash traps](claude-code/local-development-windows/Git-Bash.md)
 - [PowerShell 5.1 traps](claude-code/local-development-windows/PowerShell-5.1.md)
 
+## Claude Code
+- [Instructions: CLAUDE.md and friends](claude-code/instructions.md)
+- [Context and cost](claude-code/context-and-cost.md)
+- [Permissions](claude-code/permissions.md)
+- [Settings](claude-code/settings.md)
+- [Hooks](claude-code/hooks.md)
+- [Skills](claude-code/skills.md)
+- [Subagents](claude-code/subagents.md)
+- [Editing files](claude-code/editing.md)
+- [Git with Claude Code](claude-code/git-with-claude.md)
+- [Desktop app](claude-code/desktop-app.md)
+- [Claude Code on Windows](claude-code/windows.md)
+
 ## License
 This repository is licensed under the BSD 3-Clause License.
 - Free to use by anyone, no payment needed.

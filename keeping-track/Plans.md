@@ -43,7 +43,7 @@ It does not by itself: you ask about a ticket, and the assistant does not know a
 - Match ticket numbers or plan file names in the prompt against the generated index.
 - Add the status, progress and next step of each match.
 - For a match on a ticket number, show open plans only.
-- Skip messages from other agents.
-- Stay silent when the script fails.
+
+For what such a hook should skip, see [Give Claude context only when it is relevant](../claude-code/hooks.md#give-claude-context-only-when-it-is-relevant).
 
 The limit: a plan with stale text still comes up, so this does not replace keeping the plans up to date.

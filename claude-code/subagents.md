@@ -26,7 +26,7 @@ Report pass or fail per command, the first error with file and line, and the pat
 ```
 
 - Set `model`. Without it, and without another setting, the agent uses the model of your session.
-- A subagent only gets the brief. Name the folder, the exact task and what to report.
+- A subagent does not see your conversation. It gets the brief, your `CLAUDE.md` files and the git status (the built-in `Explore` and `Plan` only the brief). Name the folder, the exact task and what to report.
 - An agent of your own named `Explore` replaces the built-in one.
 - Check what an agent that changes code did, before you build on it.
 
