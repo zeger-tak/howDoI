@@ -1,0 +1,8 @@
+CASE-001 All members of a library
+CASE-002 Only the members who are late
+CASE-003 A card number that exists in two libraries
+CASE-004 A library that does not exist
+CASE-005 A parameter that does not exist
+CASE-006 No token
+CASE-007 A token that is not valid
+CASE-008 The connection is encrypted

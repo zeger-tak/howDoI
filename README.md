@@ -88,6 +88,8 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Rebuilding data from stored events](messaging/Event-replay.md)
 
 ## Testing
+Start with the [example project](testing/example/README.md): it lists the pages in a good order, each with its code.
+
 - [Assertions](testing/Assertions.md)
 - [Test data and isolation](testing/Test-data.md)
 - [Test builders](testing/Test-builders.md)
@@ -95,15 +97,16 @@ In some cases, the documentation was added because I did have to figure it out m
 - [Fixed test data](testing/Fixed-test-data.md)
 - [Reference files](testing/Reference-files.md)
 - [Shared test base](testing/Shared-test-base.md)
+- [Conformance tests](testing/Conformance-tests.md)
 - [Mutation checks](testing/Mutation-checks.md)
 - [Parallel test runs](testing/Parallel-runs.md)
 - [HTTP tests](testing/Http-tests.md)
-- [Example project](testing/example/README.md)
 
 ## Java and Quarkus
 - [Java dates and time](java-quarkus/Java-dates-and-time.md)
 - [Java records](java-quarkus/Java-records.md)
 - [Fluent classes or overloaded methods](java-quarkus/Fluent-or-overloaded.md)
+- [Magic numbers](java-quarkus/Magic-numbers.md)
 - [Java: JSON and validation](java-quarkus/Java-JSON-and-validation.md)
 - [Java testing](java-quarkus/Java-testing.md)
 - [Quarkus configuration](java-quarkus/Quarkus-configuration.md)
