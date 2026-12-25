@@ -36,36 +36,60 @@ assertThat(actual)
 ```
 This ignores the order of every collection in the object. If the order is part of the behaviour, assert it separately.
 
+## How do I treat null and an empty collection as equal?
+One side of a comparison may have null where the other has an empty list, for example after mapping. Change how the
+recursive comparison reads such a field, with an [introspection strategy](https://docs.assertj.dev/assertj-core/3.27/assertions-guide/recursive-comparison/#recursive-comparison-introspection-strategy):
+
+```java
+class AbsentIsEmpty extends DefaultRecursiveComparisonIntrospectionStrategy {
+
+    private static final Map<Class<?>, Object> EMPTY_VALUES = Map.of(
+            List.class, List.of(),
+            Set.class, Set.of(),
+            Map.class, Map.of(),
+            String[].class, new String[0]);
+
+    @Override
+    public Object getChildNodeValue(String name, Object parent) {
+        Object value = super.getChildNodeValue(name, parent);
+        return value == null ? EMPTY_VALUES.get(typeOf(name, parent)) : value;
+    }
+}
+```
+`typeOf` looks up the declared type of the field, see the
+[whole class](example/src/test/java/example/library/helper/AbsentIsEmpty.java). It does not look at inherited fields, and
+only knows the types in the map: add the ones that you use.
+
+A custom equals for lists (`withEqualsForType`) looks simpler, but then your method decides about the whole list, and the
+recursive comparison never gets to its elements.
+
+Put the comparison in one [helper](example/src/test/java/example/library/helper/DataAssert.java), here `assertSameData`, so that every test compares in the same way:
+```java
+assertThat(actual)
+        .usingRecursiveComparison()
+        .withIntrospectionStrategy(new AbsentIsEmpty())
+        .isEqualTo(expected);
+```
+Such a helper can hide differences in every test at once. [Test the helper itself](example/src/test/java/example/library/helper/DataAssertTest.java),
+also that it fails when an element of a list differs.
+If null and empty mean something different in your API, do not use it.
+
+## Why does my comparison pass although a field differs?
+The class has its own `equals` that looks at only some of the fields, often just the id. `isEqualTo` uses it:
+```java
+ApiLibrary wonderland = new ApiLibrary(ID, "Wonderland");
+ApiLibrary lookingGlass = new ApiLibrary(ID, "Looking-Glass");
+
+assertThat(lookingGlass).isEqualTo(wonderland);   // passes: same id
+```
+A recursive comparison ignores an own `equals` and compares the fields, unless you add `usingOverriddenEquals()`.
+Classes of the JDK, such as `LocalDate`, are still compared with their `equals`.
+
+An array has the opposite problem: `equals` only accepts the same instance. A recursive comparison compares its elements.
+
 ## Why does a date boundary test fail only at certain hours?
 Setting a fixed hour on a relative date puts the value on either side of the boundary, depending on when the test runs.
 ```java
 OffsetDateTime.now().minusDays(7).withHour(12)   // flaky: inside "the last 7 days" in the morning, outside in the afternoon
 OffsetDateTime.now().minusDays(7).plusHours(1)   // always 1 hour inside "the last 7 days"
-```
-
-## Why does my rollback test not see a rollback?
-The test opened a transaction itself, for example with `@Transactional` on the test method. The code under test joins that
-transaction, so nothing is rolled back yet when the assertions read the data.
-
-Let the code under test own its transaction, and put no `@Transactional` on the test:
-
-```java
-long before = repository.count();
-doThrow(new IllegalStateException()).when(importer).importOne(second); // importer is a spy: the first item is really stored
-
-assertThatThrownBy(() -> seeder.seed()).isInstanceOf(IllegalStateException.class);
-assertThat(repository.count()).isEqualTo(before);
-```
-
-With a plain mock nothing is stored at all, and the test passes without a rollback. In Quarkus, use `@InjectSpy`.
-
-_The snippet was not run as written._
-
-## Why does my ArchUnit rule miss subclasses of an annotated class?
-`JavaClass.isAnnotatedWith` in [ArchUnit](https://www.archunit.org/userguide/html/000_Index.html) only sees annotations on the
-class itself. If the annotation is marked `@Inherited`, Java reflection also finds it on subclasses, so the rule can disagree
-with the code that reads the annotation at runtime. Ask the reflected class instead (it must be on the test classpath):
-
-```java
-boolean marked = javaClass.reflect().isAnnotationPresent(Secured.class);
 ```
