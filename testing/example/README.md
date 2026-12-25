@@ -6,6 +6,12 @@ A small lending library with members, loans and books, and the tests around it. 
 mvn test
 ```
 
+To see the evidence of the conformance tests, run only those and open the newest folder in `target/evidence`. It has one Markdown file per case, with the requests and responses:
+
+```bash
+mvn test "-Dgroups=conformance"
+```
+
 | Look at | For | Page |
 |---|---|---|
 | [`dto`](src/main/java/example/library/dto) | Immutable records | [Java records](../../java-quarkus/Java-records.md) |
