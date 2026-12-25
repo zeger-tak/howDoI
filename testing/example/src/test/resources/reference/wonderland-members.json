@@ -1,0 +1,37 @@
+[ {
+  "cardNumber" : "card-1",
+  "email" : null,
+  "libraryId" : "a11ce000-0000-4000-8000-000000000001",
+  "loans" : [ ],
+  "name" : "Alice"
+}, {
+  "cardNumber" : "card-2",
+  "email" : "hatter@example.com",
+  "libraryId" : "a11ce000-0000-4000-8000-000000000001",
+  "loans" : [ {
+    "bookId" : "b0010000-0000-4000-8000-000000000001",
+    "borrowedOn" : "{YESTERDAY}",
+    "dueOn" : "{NEXT_WEEK}"
+  } ],
+  "name" : "Mad Hatter"
+}, {
+  "cardNumber" : "card-3",
+  "email" : null,
+  "libraryId" : "a11ce000-0000-4000-8000-000000000001",
+  "loans" : [ {
+    "bookId" : "b0010000-0000-4000-8000-000000000002",
+    "borrowedOn" : "{LAST_MONTH}",
+    "dueOn" : "{YESTERDAY}"
+  } ],
+  "name" : "White Rabbit"
+}, {
+  "cardNumber" : "card-4",
+  "email" : null,
+  "libraryId" : "a11ce000-0000-4000-8000-000000000001",
+  "loans" : [ {
+    "bookId" : "b0010000-0000-4000-8000-000000000002",
+    "borrowedOn" : "{LAST_MONTH}",
+    "dueOn" : null
+  } ],
+  "name" : "Cheshire Cat"
+} ]

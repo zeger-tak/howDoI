@@ -5,8 +5,9 @@ Random values from a small pool collide, and so do hard-coded ids. With "get or 
 a collision does not even give an error: you silently get the record another test made.
 Generate unique values:
 ```java
-String name = "study-" + UUID.randomUUID();
+String name = "order-" + UUID.randomUUID();
 ```
+Tests that only read can share [fixed test data](Fixed-test-data.md).
 
 ## Why does a test fail after another test or module ran?
 Tests that share a database leave rows behind. Typical symptoms:

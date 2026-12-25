@@ -23,3 +23,12 @@ noClasses()
 ```
 
 The first condition only matches `now()` without arguments, so `LocalDate.now(clock)` stays allowed. Add the other calls you want to ban, such as `LocalDateTime.now()` and `ZoneId.systemDefault()`. A method reference (`LocalDate::now`) is not caught.
+
+## Why does a timestamp differ after I save it?
+The clock of Java can give more digits than the database keeps, and how many depends on the operating system. PostgreSQL [keeps microseconds](https://www.postgresql.org/docs/current/datatype-datetime.html). A test that compares what it saved with what it reads back then passes on one computer and fails on another. Cut the value when you make it:
+
+```java
+OffsetDateTime now = OffsetDateTime.now(clock).truncatedTo(ChronoUnit.MICROS);
+```
+
+Do this in one place, in the code that supplies the time.
